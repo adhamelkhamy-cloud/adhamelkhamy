@@ -145,7 +145,7 @@ body{animation:none}
 </dialog>
 <script>
 // Page images for each project, keyed by section id
-const PAGES={water:[],foam:[],aerosol:Array.from({length:40},(_,i)=>"a/"+String(41+i).padStart(3,"0")+".webp"),novec:[],co2:[],fm200:[],"pump-rooms":[],"fire-alarm":[]};
+const PAGES={water:[],foam:[],aerosol:Array.from({length:40},(_,i)=>""+String(41+i).padStart(3,"0")+".webp"),novec:[],co2:[],fm200:[],"pump-rooms":[],"fire-alarm":[]};
 const $=id=>document.getElementById(id);
 let list=[],n=0;
 function show(){const has=list.length>0;$('vi').hidden=!has;$('ve').hidden=has;if(has){$('vi').src=list[n];$('vi').alt='Page '+(n+1)}$('vn').textContent=has?(n+1)+' / '+list.length:'';$('vp').disabled=n<=0;$('vf').disabled=n>=list.length-1}
@@ -160,7 +160,7 @@ let x0=0;$('stage').ontouchstart=e=>x0=e.touches[0].clientX;$('stage').ontouchen
 document.documentElement.classList.add('js');
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on')}),{rootMargin:'0px 0px -10% 0px'});
 document.querySelectorAll('section').forEach(x=>{x.insertAdjacentHTML('beforeend','<i class="fl"></i><i class="spray"></i>');io.observe(x)});
-document.getElementById('cvv').onclick=()=>{list=Array.from({length:2},(_,i)=>'cv/'+(i+1)+'.webp');n=0;$('stage').classList.remove('zoom');$('vt').textContent='CV';show();$('viewer').showModal()};
+document.getElementById('cvv').onclick=()=>{list=Array.from({length:2},(_,i)=>''+(i+1)+'.webp');n=0;$('stage').classList.remove('zoom');$('vt').textContent='CV';show();$('viewer').showModal()};
 
 (()=>{const b=$('cvd');b.hidden=false;b.onclick=()=>{const l=document.createElement('a');l.href='Adham-Elkhamy-CV.pdf';l.download='Adham-Elkhamy-CV.pdf';l.click()}})();
 </script>
